@@ -146,8 +146,13 @@ Footer. Sections, top to bottom, alternating surfaces:
    `pilares` copy.
 4. "A nossa história" (paper): vertical timeline, gold year blocks.
 5. Missão / Visão (gold band, navy text).
-6. "Os nossos valores" (numbered cards) and "A equipa" (`MembroCard`),
-   on paper.
+6. "Os nossos valores" (numbered cards) and "A equipa", on paper. The
+   team is an org chart (`Organigrama`, tree built by
+   `lib/organigrama.ts` from each member's "Responde a"): a top-down tree
+   with CSS connector lines on desktop (top-level cards navy with gold
+   role, the rest white; photo on top, name and role centred) and an
+   indented ladder on phones. Below it, "Quem é quem" keeps the
+   `MembroCard` grid for bios and links.
 7. "Perguntas frequentes" (native `<details>` accordion) beside a
    "Fala connosco" contact card (email + redes from `contacto`) on
    navy-ink. There is no contact form — nothing to send it to — the card

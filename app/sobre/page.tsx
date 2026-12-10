@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Pensador } from "@/components/icons/Pensador";
 import { MembroCard } from "@/components/MembroCard";
 import { pilares } from "@/components/MissionBand";
+import { Organigrama } from "@/components/Organigrama";
 import { PlaceholderTag } from "@/components/PlaceholderTag";
 import { getContacto, getMembrosEquipa, getNumeros, getSobre } from "@/lib/sanity/queries";
 
@@ -203,9 +204,16 @@ export default async function SobrePage() {
               {equipa.length > 0 && (
                 <div className={sobre.valores.length > 0 ? "mt-16 sm:mt-20" : ""}>
                   <Titulo>A equipa</Titulo>
-                  <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {equipa.map((membro, i) => (
-                      <MembroCard key={i} membro={membro} />
+                  <div className="mt-10">
+                    <Organigrama equipa={equipa} />
+                  </div>
+
+                  <h3 className="font-display mt-16 text-lg font-semibold tracking-wide uppercase sm:mt-20">
+                    Quem é quem
+                  </h3>
+                  <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {equipa.map((membro) => (
+                      <MembroCard key={membro.id} membro={membro} />
                     ))}
                   </ul>
                 </div>

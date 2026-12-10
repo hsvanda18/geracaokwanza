@@ -73,8 +73,13 @@ non-technical-editor-friendly of the free options.
   "Outros vídeos" section on `/episodios`, below the main catalogue, only
   once at least one exists.
 - `/sobre` is a new page: `membro` (nome, cargo, foto opcional, bio
-  opcional, link opcional) populates a team grid there, shown only once at
-  least one member is published. `sobre` is a singleton (same recipe as
+  opcional, link opcional, "Responde a" opcional) populates an org chart
+  and a team grid there, shown only once at least one member is published.
+  "Responde a" (`superior`, a reference to another membro) builds the org
+  chart's tree; leave it empty for whoever is at the top. `ordem` sorts
+  colleagues on the same level. A member whose superior isn't published,
+  or who is caught in a reporting loop, is shown at the top rather than
+  hidden. `sobre` is a singleton (same recipe as
   `contacto`), split into Studio tabs: "Quem somos" (rich text, shown
   under the fixed intro), "A nossa história" (list of marcos: ano, título,
   descrição — a timeline), Missão, Visão, "Os nossos valores" (título,

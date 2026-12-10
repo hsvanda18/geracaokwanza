@@ -91,6 +91,9 @@ export type Plataforma = {
 };
 
 export type Membro = {
+  id: string;
+  /** The member this one reports to in the org chart; absent at the top. */
+  superiorId?: string;
   nome: string;
   cargo: string;
   foto?: Imagem;

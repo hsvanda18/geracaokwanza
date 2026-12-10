@@ -108,6 +108,8 @@ type ContactoDoc = {
 };
 
 type MembroDoc = {
+  _id: string;
+  superior: string | null;
   nome: string;
   cargo: string;
   foto: FotoDoc | null;
@@ -196,6 +198,8 @@ function mapPlataforma(doc: PlataformaDoc): Plataforma {
 
 function mapMembro(doc: MembroDoc): Membro {
   return {
+    id: doc._id,
+    superiorId: doc.superior ?? undefined,
     nome: doc.nome,
     cargo: doc.cargo,
     foto: mapFoto(doc.foto),
@@ -355,7 +359,9 @@ export async function getContacto(): Promise<{
 
 export async function getMembrosEquipa(): Promise<Membro[]> {
   const docs = await sanityFetch<MembroDoc[]>(
-    groq`*[_type == "membro"] | order(ordem asc) { nome, cargo, foto{ ${IMAGEM_CAMPOS} }, bio, href }`,
+    groq`*[_type == "membro"] | order(ordem asc) {
+      _id, "superior": superior._ref, nome, cargo, foto{ ${IMAGEM_CAMPOS} }, bio, href
+    }`,
   );
   return docs.map(mapMembro);
 }
